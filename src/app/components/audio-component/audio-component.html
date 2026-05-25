@@ -1,0 +1,46 @@
+<div class="container mt-4">
+
+  <div class="card p-4 shadow-sm">
+
+    <h4 class="mb-3">Generador de Audio</h4>
+
+    <div class="mb-3">
+      <label class="form-label">Texto</label>
+      <textarea
+        class="form-control"
+        rows="4"
+        [(ngModel)]="texto"
+        placeholder="Escribí el texto aquí">
+      </textarea>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Idioma</label>
+      <select class="form-select" [(ngModel)]="idioma">
+        <option value="" disabled>Seleccione Idioma</option>
+        @for (idioma of idiomas; track $index) {
+        <option [value]="idioma">{{idioma}}</option>
+        }
+      </select>
+    </div>
+
+    <button
+      class="btn btn-primary w-100"
+      (click)="convertirAudio()">
+      Generar audio
+    </button>
+
+     @if (audioUrl) {
+    <div class="mt-4">
+      <label class="form-label">Resultado</label>
+      <audio
+        class="w-100"
+        [src]="audioUrl"
+        controls>
+      </audio>
+    </div>
+}
+
+  </div>
+
+</div>

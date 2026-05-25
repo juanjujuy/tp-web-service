@@ -1,0 +1,80 @@
+<div class="container mt-4 d-flex justify-content-center">
+
+    <div class="bg-primary p-3" style="width: 320px;">
+
+        <h2 class="text-light border-bottom pb-2">
+            Conversor De Divisas
+        </h2>
+        <form #formConverter="ngForm" action="" >
+            <div class="mb-3">
+                <label class="form-label text-light">
+                    Cantidad
+                </label>
+                <input type="number" class="form-control" 
+                placeholder="Cantidad" name="cantidad" id="cantidad"
+                [(ngModel)]="conversion.valorOrigen"
+                required min="0" #cantidad="ngModel">
+                @if ((formEnviado || cantidad.touched) && (cantidad.errors?.['required']) || (cantidad.errors?.['min'])) {
+                <small class="text-warning fw-bold">
+                    Ingrese monto valido (min: 0)
+                </small>
+            }
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-light">
+                    De
+                </label>
+                <select class="form-select" name="origen" id="origen"
+                [(ngModel)]="conversion.origen"
+                #origen="ngModel" required>
+                    <option value="" disabled>
+                        Seleccione moneda...
+                    </option>
+                    @for (moneda of monedas ; track moneda.symbol) {
+                    <option [value]="moneda.symbol">
+                        {{moneda.name}}
+                    </option>
+                    }
+                </select>
+                @if ((formEnviado || origen.touched) && origen.errors?.['required']) {
+                <small class="text-warning fw-bold">
+                    Seleccione una Moneda de Origen
+                </small>
+            }
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label text-light">
+                    A
+                </label>
+                <select class="form-select" name="destino" id="destino"
+                [(ngModel)]="conversion.destino" #destino="ngModel" required>
+                    <option value="" disabled selected>
+                        Seleccione moneda...
+                    </option>
+                    @for (moneda of monedas; track moneda.symbol) {
+                    <option [value]="moneda.symbol">
+                        {{moneda.name}}
+                    </option>
+                    }
+                </select>
+                @if ((formEnviado || destino.touched) && destino.errors?.['required']) {
+                <small class="text-warning fw-bold">
+                    Seleccione una Moneda de Destino
+                </small>
+            }
+            </div>
+
+            <div class="mb-3 mt-3">
+                <input type="text" class="form-control" readonly
+                    [value]="conversion.valorDestino || 0">
+            </div>
+            <button class="btn btn-warning w-100" type="button"
+            [disabled]="formConverter.invalid" (click)="hacerConvercion()">
+                Convertir
+            </button>
+        </form>
+    </div>
+
+</div>

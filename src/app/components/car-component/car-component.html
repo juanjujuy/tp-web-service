@@ -1,0 +1,54 @@
+<div class="container mt-4 text-center">
+    <h1>Marcas y Modelos de Autos</h1>
+
+    <ul class="row text-start" style="cursor: pointer;">
+        @for (marca of marcas; track marca.id) {
+        <li data-bs-toggle="modal" data-bs-target="#modalLista" 
+        class="col-md-2"
+        (click)="cargarModelosDeMarca(marca)">
+            {{marca.name}}
+        </li>
+    }
+
+    </ul>
+    <button class="btn btn-primary" (click)="cargarMarcas()">Hacer Peticion</button>
+</div>
+
+<div class="modal fade"
+     id="modalLista"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content bg-dark text-light">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    {{marcaConsultada}}
+                </h5>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <ul>
+                    @for (model of modelos; track model.id) {
+
+                    <li>{{model.name}}</li>
+
+                    }
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
